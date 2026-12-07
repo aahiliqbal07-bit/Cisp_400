@@ -19,8 +19,7 @@ int main()
 	
 	vector<Vector2f> vertices;
 	vector<Vector2f> points;
-	//Text Declaration							- Aahil
-	//This whole thing was just a copy from the Text and Font link he gave us
+	//Text Declaration
 		String instr = "Click on 3 Random Points, these will be the Verteces"; //Text on screen
 		Text text; 
 		sf::Font font;
@@ -79,12 +78,7 @@ int main()
 		Update
 		****************************************
 		*/
-		/*	This statement makes the program automatic
-			Since a new point is being put in the middle of a random vertici and the most recently put point, 
-			we need to use the midpoint formula M = ((x1 + x2) / 2, (y1 + y2) / 2). 
-			Use rand() % 3 to pick a random vertici, get the x/y point for that, use .back() to get the most recent
-			point places, get the x/y for that, add the 2, half it, and push_back that new point.
-		*/
+	
 		if(points.size() > 0)
 		{
 			int num = rand() % 3;
