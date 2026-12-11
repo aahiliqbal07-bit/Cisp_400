@@ -41,15 +41,18 @@ void ComplexPlane::updateRender()
 	{
 		for (int i = 0; i < pixelHeight; i++)
 		{
-			//choose to make strips, can do other things
-			Uint8 r, g, b; //a type in SFML
-			r = rand() % 256;
-			g = rand() % 256;
-			b = rand() % 256;
-			
 			for (int j = 0; j < pixelWidth; j++)
 			{
 				m_vArray[i * pixelWidth + j].position = { (float)j, (float)i };
+
+				Vector2f coord = mapPixelToCoords({ j, i });
+
+				size_t count = countIterations(coord);
+
+				Uint8 r, g, b;
+
+				iterationsToRGB(count, r, g, b);
+
 				m_vArray[i * pixelWidth + j].color = { r, g, b };
 			}
 		}
@@ -57,7 +60,7 @@ void ComplexPlane::updateRender()
 		m_state = State::DISPLAYING;
 	}
 
-}
+} //edited
 
 Vector2f ComplexPlane::mapPixelToCoords(Vector2i mousePixel)
 {
@@ -86,6 +89,23 @@ Vector2f ComplexPlane::mapPixelToCoords(Vector2i mousePixel)
 
 	return complex_coord;
 }
+
+size_t ComplexPlane::countIterations(Vector2f coord)
+{
+	complex<double> c(coord.x, coord.y);
+	complex<double> z(0.0, 0.0);
+
+	size_t count = 0;
+
+	while ((z.real() * z.real() + z.imag() * z.imag()) <= 4.0 && count < MAX_ITER)
+	{
+		z = z * z + c;
+		count += 1;
+	}
+
+	return count;
+} //added
+
 void ComplexPlane::zoomIn() //Done
 {
 	m_zoomCount++;
