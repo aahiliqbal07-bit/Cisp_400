@@ -12,8 +12,13 @@ using namespace std;
 
 int main()
 {
+	int pixelWidth = (VideoMode::getDesktopMode().width) / 2;
+
+	int pixelHeight = (VideoMode::getDesktopMode().height) / 2;
+
+	VideoMode vm(pixelWidth, pixelHeight);
 	// Create a video mode object
-	VideoMode vm(1920, 1080);
+	//VideoMode vm(1920, 1080);
 	// Create and open a window for the game
 	RenderWindow window(vm, "Chaos Game!!", Style::Default);
 	
@@ -23,13 +28,17 @@ int main()
 		String instr = "Click on 3 Random Points, these will be the Verteces"; //Text on screen
 		Text text; 
 		sf::Font font;
-		font.loadFromFile("C:/Windows/Fonts/consola.ttf"); //Choosing a font 
+		if (!font.loadFromFile("TwelveBySeveAlt.ttf")) //Choosing a font 
+		{
+			cout << "Could not find font file";
+			return 1;
+		}
 		text.setFont(font); //Applying font
 		text.setString(instr); //Set string
 		text.setCharacterSize(24); //Char size
 		text.setFillColor(sf::Color::Red); // Color
 		text.setStyle(sf::Text::Bold | sf::Text::Underlined); //Style choices
-		text.setPosition(Vector2f(750, 0)); //Position
+		text.setPosition(Vector2f((float)10.0, (float)10.0)); //Position
 	///End of Text Declaration
 	while (window.isOpen())
 	{
@@ -93,7 +102,7 @@ int main()
 		****************************************
 		*/
 		window.clear();
-		window.draw(text);
+
 		for(int i = 0; i < vertices.size(); i++)
 		{
 		    RectangleShape rect(Vector2f(10,10));
@@ -108,6 +117,7 @@ int main()
 			rect.setFillColor(Color::Magenta);
 			window.draw(rect);
 		}
+		window.draw(text);
 		///TODO:  Draw points
 		window.display();
 	}
