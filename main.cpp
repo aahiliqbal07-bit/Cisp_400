@@ -56,7 +56,7 @@ int main()
 					cout << "x: " << event.mouseButton.x << endl;
 					cout << "y: " << event.mouseButton.y << endl;
 					Vector2i mouseLoc(event.mouseButton.x, event.mouseButton.y);
-					plane.zoomIn();
+					plane.zoomOut();
 					plane.setCenter(mouseLoc);
 				}
 			}
