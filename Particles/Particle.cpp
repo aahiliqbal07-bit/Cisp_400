@@ -35,7 +35,7 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
     //angular displacement possible in between 2 points
     double dtheta = 2 * M_PI / (m_numPoints - 1);
 
-    for (int j = 0; j < m_numPoints - 1; ++j)
+    for (int j = 0; j < m_numPoints; ++j)
     {
         //random radius
         double r = rand() % 61 + 20;
@@ -49,9 +49,6 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
         //moves theta over angluar displacement to next 'r to point' vector
         theta += dtheta;
     }
-    //extra code to match last vector with start of next vector i
-    m_A(0, m_numPoints - 1) = m_A(0, 0);
-    m_A(1, m_numPoints - 1) = m_A(1, 0);
 }
 void Particle::translate(double xShift, double yShift)
 {
