@@ -38,13 +38,16 @@ void Engine::input()
 		{
 			m_Window.close();
 		}
-		if (event.MouseButtonPressed == Mouse::Left)
+		if (event.type == sf::Event::MouseButtonPressed)
 		{
-			for (int i = 0; i < 5; i++)
+			if (event.mouseButton.button == Mouse::Left)
 			{
-				Vector2i mousePos(event.mouseButton.x, event.mouseButton.y);
-				int n = (rand() % 25 + 1) / 2;
-				Particle p(m_Window, n, mousePos);
+				for (int i = 0; i < 5; i++)
+				{
+					Vector2i mousePos(event.mouseButton.x, event.mouseButton.y);
+					int n = (rand() % 25 + 1) / 2;
+					Particle p(m_Window, n, mousePos);
+				}
 			}
 		}
 	}
