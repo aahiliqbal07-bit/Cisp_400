@@ -51,8 +51,6 @@ void Engine::input()
 }
 void Engine::update(float dtAsSeconds) 
 {
-	for (auto p : m_particles)
-	{
 		
 		for (auto i = m_particles.begin(); i != m_particles.end();)
 		{
@@ -66,7 +64,6 @@ void Engine::update(float dtAsSeconds)
 				i = m_particles.erase(i);
 			}
 		}
-	}
 }
 void Engine::draw()
 {
