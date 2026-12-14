@@ -11,14 +11,13 @@ Engine::Engine()
 void Engine::run()
 {
 	Clock clock;
-	Time time1 = clock.getElapsedTime();
 	cout << "Starting Particle unit tests..." << endl;
 	Particle p(m_Window, 4, { (int)m_Window.getSize().x / 2, (int)m_Window.getSize().y / 2 });
 	p.unitTests();
 	cout << "Unit tests complete.  Starting engine..." << endl;
 	while (m_Window.isOpen())
 	{
-		clock.restart();
+		Time time1 = clock.restart();
 		float dt = time1.asSeconds();
 		input();
 		update(dt);
@@ -47,6 +46,7 @@ void Engine::input()
 					Vector2i mousePos(event.mouseButton.x, event.mouseButton.y);
 					int n = (rand() % 25 + 1) / 2;
 					Particle p(m_Window, n, mousePos);
+					m_particles.push_back(p);
 				}
 			}
 		}
