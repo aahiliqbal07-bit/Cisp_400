@@ -1,6 +1,27 @@
 #include "Particle.h"
 #include <cstdlib>
+void Particle::update(float dt)
+{
+    //elapsed time
+    m_ttl -= dt;
+    
+    //multiplies seconds passed * angular velocity to get angular displacement -> rotates
+    rotate(dt * m_radiansPerSec);
 
+    //shrinks the radius of the vertices on a particle
+    scale(SCALE);
+
+    //change in x position = x-component of velocity (Vx) * change in time (dt)
+    float dx = m_vx * dt;
+    
+    //using final velocity eq: Vy = Voy - gdt -> find final m_vy due to gravity over time
+    m_vy -= G * dt;
+    //change in y = Vy * dt
+    float dy = m_vy * dt;
+
+    //translate change in x and y
+    translate(dx, dy); 
+}
 void Particle::translate(double xShift, double yShift)
 {
     TranslationMatrix T(xShift, yShift, m_numPoints);
