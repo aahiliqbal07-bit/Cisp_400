@@ -2,7 +2,7 @@
 #include <cstdlib>
 
 Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosition)
-    : m_ttl(TTL), m_numPoints(numPoints), m_A(2, numPoints) 
+    : m_ttl(TTL), m_numPoints(numPoints), m_A(2, numPoints)
 {
     m_cartesianPlane.setCenter(0, 0);
 
@@ -35,7 +35,7 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
     //angular displacement possible in between 2 points
     double dtheta = 2 * M_PI / (m_numPoints - 1);
 
-    for (int j = 0; j < m_numPoints; ++j)
+    for (int j = 0; j < m_numPoints - 1; ++j)
     {
         //random radius
         double r = rand() % 61 + 20;
@@ -49,6 +49,9 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
         //moves theta over angluar displacement to next 'r to point' vector
         theta += dtheta;
     }
+    //extra code to match last vector with start of next vector i
+    m_A(0, m_numPoints - 1) = m_A(0, 0);
+    m_A(1, m_numPoints - 1) = m_A(1, 0);
 }
 void Particle::translate(double xShift, double yShift)
 {
@@ -96,8 +99,8 @@ void Particle::draw(RenderTarget& target, RenderStates states) const
 
     for (size_t j = 1; j <= m_numPoints; ++j)
     {
-       
-        Vector2f cart_point = {(float)m_A(0, j - 1), (float)m_A(1, j - 1)};
+
+        Vector2f cart_point = { (float)m_A(0, j - 1), (float)m_A(1, j - 1) };
 
         Vector2f pixel_point(target.mapCoordsToPixel(cart_point, m_cartesianPlane));
 
@@ -111,7 +114,7 @@ void Particle::update(float dt)
 {
     //elapsed time
     m_ttl -= dt;
-    
+
     //multiplies seconds passed * angular velocity to get angular displacement -> rotates
     rotate(dt * m_radiansPerSec);
 
@@ -120,18 +123,18 @@ void Particle::update(float dt)
 
     //change in x position = x-component of velocity (Vx) * change in time (dt)
     float dx = m_vx * dt;
-    
+
     //using final velocity eq: Vy = Voy - gdt -> find final m_vy due to gravity over time
     m_vy -= G * dt;
     //change in y = Vy * dt
     float dy = m_vy * dt;
 
     //translate change in x and y
-    translate(dx, dy); 
+    translate(dx, dy);
 }
 bool Particle::almostEqual(double a, double b, double eps)
 {
-	return fabs(a - b) < eps;
+    return fabs(a - b) < eps;
 }
 
 void Particle::unitTests()
@@ -188,7 +191,7 @@ void Particle::unitTests()
         cout << "Failed." << endl;
     }
 
-    
+
     cout << "Testing Particles..." << endl;
     cout << "Testing Particle mapping to Cartesian origin..." << endl;
     if (m_centerCoordinate.x != 0 || m_centerCoordinate.y != 0)
@@ -230,7 +233,7 @@ void Particle::unitTests()
     bool scalePassed = true;
     for (int j = 0; j < initialCoords.getCols(); j++)
     {
-        if (!almostEqual(m_A(0, j), 0.5 * initialCoords(0,j)) || !almostEqual(m_A(1, j), 0.5 * initialCoords(1, j)))
+        if (!almostEqual(m_A(0, j), 0.5 * initialCoords(0, j)) || !almostEqual(m_A(1, j), 0.5 * initialCoords(1, j)))
         {
             cout << "Failed mapping: ";
             cout << "(" << initialCoords(0, j) << ", " << initialCoords(1, j) << ") ==> (" << m_A(0, j) << ", " << m_A(1, j) << ")" << endl;
