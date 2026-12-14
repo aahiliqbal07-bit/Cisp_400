@@ -144,3 +144,37 @@ void Particle::unitTests()
 
     cout << "Score: " << score << " / 7" << endl;
 }
+Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosition) : m_A(2, numPoints)
+{
+    m_ttl = TTL;
+    m_numPoints = numPoints;
+    m_radiansPerSec = ((float)rand() / (RAND_MAX)) * M_PI;
+    m_cartesianPlane.setCenter(0, 0);
+    m_cartesianPlane.setSize(target.getSize().x, (-1.0) * target.getSize().y);
+    m_centerCoordinate = target.mapPixelToCoords(mouseClickPosition, m_cartesianPlane);
+    m_vx = rand() % (500 - 100 + 1) + 100;
+    m_vy = rand() % (500 - 100 + 1) + 100;
+    m_color1 = Color::Blue;
+    m_color2 = Color::Red;
+    float theta = ((float)rand() / (RAND_MAX)) * M_PI;
+    float dTheta = (2 * M_PI) / (numPoints - 1);
+    for (int j = 0; j < numPoints; j++)
+    {
+        float r, dx, dy;
+        r = rand() % (80 - 20 + 1) + 20;
+        dx = r * cos(theta);
+        dy = r * sin(theta);
+        m_A(0, j) = m_centerCoordinate.x + dx;
+        m_A(1, j) = m_centerCoordinate.y + dy;
+        theta += dTheta;
+    }
+}
+
+void Particle::scale(double c)
+{
+    Vector2f temp = m_centerCoordinate;
+    translate(-m_centerCoordinate.x, -m_centerCoordinate.y);
+    ScalingMatrix S(c);
+    m_A = S * m_A;
+    translate(temp.x, temp.y);
+}
