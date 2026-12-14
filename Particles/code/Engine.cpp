@@ -42,7 +42,7 @@ void Engine::input()
 			for (int i = 0; i < 5; i++)
 			{
 				Vector2i mousePos(event.mouseButton.x, event.mouseButton.y);
-				int n = (rand() % 25 + 1) / 2;
+				int n = (rand() % 25 + 1) + 25;
 				Particle p(m_Window, n, mousePos);
 				m_particles.push_back(p);
 			}
